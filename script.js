@@ -1251,7 +1251,7 @@ function vqPayHTML(data){
      LOGIN GOOGLE + SIMPAN VIP KE FIREBASE (disalin dari tarz.html)
      Project "tarz-80183": koleksi vip_users/{uid} = { is_vip, vip_expiry, vip_revoked, ... }
      ===================================================== */
-  var ACC_CFG={apiKey:"AIzaSyA3EYAyAnPt7-xc77ApG5U6GH6ZWTmD7Hw",authDomain:"tarz-80183.firebaseapp.com",projectId:"tarz-80183",storageBucket:"tarz-80183.firebasestorage.app",messagingSenderId:"1005977729680",appId:"1:1005977729680:web:ec8385dab8e60cb9dcb615"};
+  var ACC_CFG={apiKey:"AIzaSyDa3gpvxpcrly5dVMsdlMYUlKSLbvQ0P2k",authDomain:"ryoocrack.firebaseapp.com",projectId:"ryoocrack",storageBucket:"ryoocrack.firebasestorage.app",messagingSenderId:"851551920713",appId:"1:851551920713:web:bb798e7a1aab6661619598"};
   var CHAT_CFG={apiKey:"AIzaSyBlP9fhYoFFSwlQQ2zvrkcvUby_RTcS7j0",authDomain:"tarzx-46c69.firebaseapp.com",projectId:"tarzx-46c69",storageBucket:"tarzx-46c69.firebasestorage.app",messagingSenderId:"950021277549",appId:"1:950021277549:web:1d2a0056d8bff50d48fc64"};
   var acc={auth:null,db:null,user:null,unsub:null,ready:null,known:false,knownP:null,knownOk:null,busy:false,resyncTried:false};
   acc.knownP=new Promise(function(ok){acc.knownOk=ok});
@@ -1395,7 +1395,7 @@ function vqPayHTML(data){
      CEK AKUN BANNED (disalin dari tarz.html): vip_users/{uid}.is_banned
      Akun owner tidak pernah diblokir.
      ===================================================== */
-  var OWNER_EMAILS=["tarz2642008@gmail.com","tarzx@RYOOCRACK.local"];
+  var OWNER_EMAILS=["tarz2642008@gmail.com","tarzx@ryoocrack.local","ryoo@ryoocrack.local"];
   function isOwner(u){var e=u&&u.email?String(u.email).trim().toLowerCase():"";return !!e&&OWNER_EMAILS.indexOf(e)>-1}
   function setBan(on,user){
     var show=!!on&&!isOwner(user),el=$("ffBan");
@@ -1467,7 +1467,7 @@ function vqPayHTML(data){
 
   /* =====================================================
      LOGIN USERNAME & PASSWORD (disalin dari tarz.html)
-     Akun dibuat sebagai {username}@RYOOCRACK.local di project "tarz-80183",
+     Akun dibuat sebagai {username}@ryoocrack.local di project "tarz-80183",
      dan dipetakan di koleksi usernames/{username} = { uid, email, created_at }
      ===================================================== */
   var auf={built:false,mode:"login",shown:false};
@@ -1581,7 +1581,7 @@ function vqPayHTML(data){
     var p;
     if(raw.indexOf("@")>-1)p=Promise.resolve(raw);
     else{
-      var n=aUser(raw),email=n+"@RYOOCRACK.local";
+      var n=aUser(raw),email=n+"@ryoocrack.local";
       p=acc.db.collection("usernames").doc(n).get()
         .then(function(d){var x=d.exists?d.data():null;return x&&x.email?x.email:email})
         .catch(function(){return email});
@@ -1590,7 +1590,7 @@ function vqPayHTML(data){
       .then(function(){toast("Berhasil login","ok")});
   }
   function auRegister(raw,n,pw){
-    var email=n+"@RYOOCRACK.local";
+    var email=n+"@ryoocrack.local";
     return acc.auth.createUserWithEmailAndPassword(email,pw).then(function(cred){
       var u=cred&&cred.user;if(!u)return;
       var up=typeof u.updateProfile==="function"?u.updateProfile({displayName:raw}).catch(function(){}):Promise.resolve();
@@ -1605,6 +1605,7 @@ function vqPayHTML(data){
     auErr("");
     if(!raw||!pw){auErr("Username dan password wajib diisi.");return}
     if(reg){
+      if(n==="ryoo" || n==="ryoocrack"){auErr("Username tersebut dicadangkan untuk akun owner.");return}
       if(pw.length<6){auErr("Password minimal 6 karakter.");return}
       if(n.length<3){auErr("Username minimal 3 karakter (huruf/angka).");return}
     }else if(raw.indexOf("@")<0&&!n){auErr("Username tidak valid.");return}
