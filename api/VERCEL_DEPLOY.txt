@@ -1,0 +1,12 @@
+PANDUAN DEPLOY RYOOCRACK
+
+1. Upload seluruh isi ZIP ini ke repository GitHub.
+2. Import repository ke Vercel.
+3. Framework Preset: Other. Build Command: kosongkan. Output Directory: .
+4. Deploy. Domain default project ditetapkan menjadi ryoocrack.vercel.app melalui Settings > Domains jika masih tersedia.
+
+CATATAN BACKEND
+- Endpoint /api/* diproksikan ke https://tarzzstore.vercel.app/api/* untuk endpoint yang diizinkan di api/[...path].js.
+- Website tetap bergantung pada layanan API lama tersebut. Jika pemilik layanan mengubah, membatasi, atau mematikan API, fitur bypass/pembayaran/verifikasi terkait dapat gagal.
+- Firebase dan Google Apps Script pada script.js masih menggunakan konfigurasi project lama. Konfigurasi tersebut tidak dipindahkan atau diklaim sebagai milik RYOOCRACK.
+- Domain ryoocrack.vercel.app harus tersedia pada akun Vercel kamu; nama domain tidak dapat dipaksakan jika sudah dipakai pihak lain.
