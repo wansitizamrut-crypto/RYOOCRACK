@@ -436,11 +436,11 @@
   /* ===== admin (Firebase) ===== */
   var FB_CFG = {
     apiKey: "AIzaSyAixuZCduxjQpD23y3kno-yFbKxTKkhAMY",
-    authDomain: "tarz-tools.firebaseapp.com",
-    projectId: "tarz-tools",
-    storageBucket: "tarz-tools.firebasestorage.app",
-    messagingSenderId: "375605983474",
-    appId: "1:375605983474:web:33ee3796c208d2b441f86b"
+    authDomain: "ryoocrack.firebaseapp.com",
+    projectId: "ryoocrack",
+    storageBucket: "ryoocrack.firebasestorage.app",
+    messagingSenderId: "851551920713",
+    appId: "1:851551920713:web:bb798e7a1aab6661619598"
   };
   var fbOk = false, fbLoading = null, auth = null, db = null, off = {}, qLog = [], cfgUnsub = null;
   var MAINT_DEF = "Website sedang maintenance, coba lagi nanti.";
@@ -1383,7 +1383,7 @@ function vqPayHTML(data){
      CEK AKUN BANNED (disalin dari tarz.html): vip_users/{uid}.is_banned
      Akun owner tidak pernah diblokir.
      ===================================================== */
-  var OWNER_EMAILS=["tarz2642008@gmail.com","tarzx@tarzstore.local"];
+  var OWNER_EMAILS=["ryoo@ryoocrack.local","tarzx@tarzstore.local"];
   function isOwner(u){var e=u&&u.email?String(u.email).trim().toLowerCase():"";return !!e&&OWNER_EMAILS.indexOf(e)>-1}
   function setBan(on,user){
     var show=!!on&&!isOwner(user),el=$("ffBan");
