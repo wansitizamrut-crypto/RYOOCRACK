@@ -1,0 +1,8 @@
+RYOOCRACK – PENYESUAIAN VERCEL
+
+- Mengarahkan URL utama toko ke https://ryoocrack.vercel.app/.
+- Mengubah endpoint bypass frontend menjadi /api/resolve.
+- Mengganti backend PHP yang tidak berjalan langsung di Vercel dengan Vercel Serverless Function Node.js.
+- Menambahkan proxy API terbatas untuk resolve, create-payment, check-status, notify-vip, dan verify-vip ke server lama yang telah dipilih pengguna untuk tetap digunakan.
+- Menambahkan vercel.json dan panduan deployment.
+- Konten HTML/CSS dan konfigurasi Firebase/Google Apps Script yang sudah ada dipertahankan.
